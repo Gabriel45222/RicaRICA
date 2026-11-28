@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Rica-rica | Flora del Norte de Chile</title>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f5ef;
+      color: #243b2a;
+    }
+
+    header {
+      background: #285943;
+      color: white;
+      text-align: center;
+      padding: 35px 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 38px;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      margin-bottom: 0;
+      font-size: 17px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e1eee2;
+      color: #285943;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h2 {
+      color: #285943;
+    }
+
+    .intro {
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    #map {
+      height: 550px;
+      width: 100%;
+      border-radius: 15px;
+      border: 3px solid #d4dfd0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      z-index: 1;
+    }
+
+    .info {
+      background: white;
+      padding: 25px;
+      margin-top: 25px;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      line-height: 1.7;
+    }
+
+    .info h2 {
+      margin-top: 0;
+    }
+
+    .info li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      background: #285943;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 35px;
+      font-size: 13px;
+    }
+
+    .leaflet-popup-content {
+      text-align: center;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 28px;
+      }
+
+      #map {
+        height: 420px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>RICA-RICA</h1>
+    <p>Una especie nativa del norte de Chile</p>
+  </header>
+
+  <main>
+
+    <span class="tag">FLORA NATIVA DE CHILE</span>
+
+    <h2>Distribución geográfica</h2>
+
+    <p class="intro">
+      Explora el territorio del norte de Chile y conoce
+      las zonas precordilleranas y altiplánicas asociadas
+      a la presencia de la rica-rica.
+      Puedes acercar el mapa y seleccionar el marcador
+      para obtener información.
+    </p>
+
+    <!-- MAPA INTERACTIVO -->
+    <div id="map"></div>
+
+    <!-- INFORMACIÓN DE LA PLANTA -->
+    <section class="info">
+
+      <h2>Aloysia deserticola</h2>
+
+      <p>
+        La rica-rica es una planta aromática nativa
+        del norte de Chile, adaptada a condiciones
+        ambientales de aridez y a las características
+        del altiplano andino.
+      </p>
+
+      <h3>Características principales</h3>
+
+      <ul>
+        <li>Planta aromática de origen andino.</li>
+        <li>Adaptada a ambientes áridos.</li>
+        <li>Presente en zonas del norte de Chile.</li>
+        <li>De interés para el desarrollo de cosmética natural.</li>
+      </ul>
+
+      <p>
+        El marcador mostrado representa una zona
+        geográfica referencial y no una ubicación
+        exacta de recolección.
+      </p>
+
+    </section>
+
+  </main>
+
+  <footer>
+    Proyecto Rica-rica | Patrimonio natural del norte de Chile
+  </footer>
+
+  <!-- LIBRERÍA LEAFLET -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+
+    // CREAR MAPA
+    const map = L.map('map').setView([-22.5, -68.5], 6);
+
+    // SERVIDOR ARCGIS - SIN API KEY PARA ESTE SERVICIO
+    L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+      {
+        attribution: 'Tiles &copy; Esri',
+        maxZoom: 19
+      }
+    ).addTo(map);
+
+    // UBICACIÓN REFERENCIAL
+    const ubicacion = [-22.5, -68.5];
+
+    // MARCADOR
+    L.marker(ubicacion)
+      .addTo(map)
+      .bindPopup(`
+        <div>
+          <h3>Rica-rica</h3>
+          <b>Aloysia deserticola</b>
+          <p>Zona referencial del norte de Chile.</p>
+        </div>
+      `)
+      .openPopup();
+
+    // CÍRCULO DE ÁREA REFERENCIAL
+    L.circle(ubicacion, {
+      radius: 80000,
+      color: '#285943',
+      fillColor: '#78a67b',
+      fillOpacity: 0.25
+    }).addTo(map);
+
+  </script>
+
+</body>
+</html>
